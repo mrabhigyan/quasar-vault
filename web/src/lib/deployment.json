@@ -1,0 +1,86 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "protocolVersion": 30,
+  "deployedAt": "2026-12-23T19:10:56.131Z",
+  "contracts": {
+    "quasarVault": "CAETMXWMOQGH6WTF5QZBFZBRWCAOVPJM73F46TQMV3R4J2PW2PF67RD3",
+    "quasarPriceGuard": "CCBANGTKXVIF4JSGQTELC77MSGUZ7M5FXY32T5AN5U3NZJTMMR4S5T5O",
+    "demoTokenSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "demoTokenSymbol": "XLM"
+  },
+  "demoKeys": {
+    "pqSeedHex": "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a",
+    "pqPublicKeyPrefixHex": "f5408337d0fee65c28851226a5fa81b5",
+    "edGuardianPublicKeyHex": "f23747e433313889b9c8e1b0aa082b682d2cc4ed27c29290050f552f0b91768d",
+    "agentSessionId": 1,
+    "sampleSubAccountId": "2026001",
+    "sampleMuxedWAddress": "WAETMXWMOQGH6WTF5QZBFZBRWCAOVPJM73F46TQMV3R4J2PW2PF66AAAAAAAAHXKCHKOC"
+  },
+  "transactions": [
+    {
+      "step": "1. Upload QuasarPriceGuard WASM",
+      "featureTag": "Soroban v30 WASM",
+      "description": "Uploaded 12.8 KB multi-oracle median price guard WASM (e3fbcf549ebebc02…)",
+      "txHash": "7fa02b6afa655e61926347209d0a1ace99a251f5e39db3ded88bb34c8d276c58",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7fa02b6afa655e61926347209d0a1ace99a251f5e39db3ded88bb34c8d276c58"
+    },
+    {
+      "step": "2. Deploy QuasarPriceGuard",
+      "featureTag": "Multi-Oracle Guard",
+      "description": "Instantiated QuasarPriceGuard (CCBANGTKXVIF4JSGQTELC77MSGUZ7M5FXY32T5AN5U3NZJTMMR4S5T5O) with 300 bps circuit breaker & 2-of-3 quorum",
+      "txHash": "443d6e7abbfcf07e12a8b4a42ccf292c103f1d83bc5144dd93919a6b718d04f3",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/443d6e7abbfcf07e12a8b4a42ccf292c103f1d83bc5144dd93919a6b718d04f3"
+    },
+    {
+      "step": "3. Multi-Oracle Quorum Price Feeds",
+      "featureTag": "Median + Circuit Breaker",
+      "description": "Submitted 3 independent XLM/USD oracle observations ($0.4020, $0.4040, $0.4060 -> median $0.4040, 99 bps spread)",
+      "txHash": "a85985e8337d48368d3e8b1a74874632766aea0b993c518bef23ca1fbb1c7bc2",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a85985e8337d48368d3e8b1a74874632766aea0b993c518bef23ca1fbb1c7bc2"
+    },
+    {
+      "step": "4. Upload QuasarVault WASM",
+      "featureTag": "Protocol 30 ('Bell')",
+      "description": "Uploaded 27.9 KB post-quantum smart account & muxed clearinghouse WASM (920701c5a4f52c42…)",
+      "txHash": "8a502786fe8c1de76e1a0e0f54cac21d67ff83c0d4c3a2724b937b33c14eee5b",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8a502786fe8c1de76e1a0e0f54cac21d67ff83c0d4c3a2724b937b33c14eee5b"
+    },
+    {
+      "step": "5. Deploy QuasarVault (1,952B ML-DSA-65 Root)",
+      "featureTag": "CAP-0087 ML-DSA-65",
+      "description": "Instantiated QuasarVault (CAETMXWMOQGH6WTF5QZBFZBRWCAOVPJM73F46TQMV3R4J2PW2PF67RD3) with hybrid Ed25519 + NIST FIPS 204 ML-DSA-65 root key",
+      "txHash": "d09c4360e9402af6e9b7648c216c6ad85b9de5d443971fa81b2030c10fcb84f6",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d09c4360e9402af6e9b7648c216c6ad85b9de5d443971fa81b2030c10fcb84f6"
+    },
+    {
+      "step": "6. Hybrid Post-Quantum __check_auth (create_invoice)",
+      "featureTag": "CAP-0087 ML-DSA-65 Auth",
+      "description": "Authorized Invoice #2026001 (100 XLM) on-chain via HybridGuardian (64B Ed25519 + 3,309B NIST FIPS 204 ML-DSA-65 verified by Stellar Core)",
+      "txHash": "e043d21134cd77748cd8c6b69ac5ebdf7b2872ef28de4461e924887dddbd3cc2",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e043d21134cd77748cd8c6b69ac5ebdf7b2872ef28de4461e924887dddbd3cc2"
+    },
+    {
+      "step": "7. Register Passkey AI Agent Policy (secp256r1)",
+      "featureTag": "Scoped Agent Policy",
+      "description": "Provisioned WebAuthn Passkey (secp256r1) AI Agent Session #1 scoped to sub-account #2026001, $300/tx & $500/day USD caps, and merchant allowlist",
+      "txHash": "ddb5fbb75ace5f3e37016da56b8ac20329ed7c743f9b5ca849d646c24cc9ac65",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ddb5fbb75ace5f3e37016da56b8ac20329ed7c743f9b5ca849d646c24cc9ac65"
+    },
+    {
+      "step": "8. CAP-0084 W… Muxed Contract Deposit & Invoice Settlement",
+      "featureTag": "CAP-0084 W… Muxed",
+      "description": "Customer deposited 100 XLM to 69-char muxed address WAETMXWMOQGH6WTF…, auto-settling Invoice #2026001",
+      "txHash": "bc01e92b5c39ab0b9b27e86a91767665a7b4901df0bc584f3479a10da4f0efa7",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/bc01e92b5c39ab0b9b27e86a91767665a7b4901df0bc584f3479a10da4f0efa7"
+    },
+    {
+      "step": "9. Scoped AI Agent Session Payout (Cross-Contract Oracle Guarded)",
+      "featureTag": "Passkey + Price Guard",
+      "description": "AI Agent Session #1 executed 25 XLM ($10.10 USD) payout from sub-account #2026001 to allowlisted merchant after on-chain secp256r1 & QuasarPriceGuard verification",
+      "txHash": "cef2578c1c92c441f84cf6c430cddc9ae6c926f4c8d97b4109c0e58c884ca949",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/cef2578c1c92c441f84cf6c430cddc9ae6c926f4c8d97b4109c0e58c884ca949"
+    }
+  ]
+}

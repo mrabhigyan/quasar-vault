@@ -1,0 +1,23 @@
+# Rust / Soroban
+/target/
+**/test_snapshots/
+
+# Node / Web Dashboard
+web/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+
+# Local secrets & environment files (never commit keys!)
+.env
+.env.*
+web/.env
+web/.env.*
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

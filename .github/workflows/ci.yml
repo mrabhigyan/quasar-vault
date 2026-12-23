@@ -1,0 +1,38 @@
+name: QuasarVault CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  soroban-contracts:
+    name: Soroban Protocol 30 Rust & Proptest Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: Swatinem/rust-cache@v2
+      - name: Run Soroban Unit & Proptest Property Tests
+        run: cargo test --workspace
+      - name: Compile Optimized WASM Contracts
+        run: cargo build --workspace --target wasm32v1-none --release
+
+  web-dashboard:
+    name: Protocol 30 TypeScript SDK & Vite Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
