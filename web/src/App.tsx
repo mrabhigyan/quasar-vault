@@ -195,6 +195,16 @@ export const App: React.FC = () => {
             <Lock size={14} />
             NIST FIPS 204 ML-DSA-65
           </span>
+          <a
+            className="btn"
+            href="./demo.html"
+            target="_blank"
+            rel="noreferrer"
+            style={{ padding: "6px 12px", fontSize: "0.78rem", textDecoration: "none" }}
+          >
+            <ExternalLink size={13} />
+            50s Walkthrough Video
+          </a>
           <button
             className="btn"
             onClick={() => void loadSnapshot(subIdInput)}

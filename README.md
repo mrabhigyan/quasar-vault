@@ -12,6 +12,8 @@
 3. **Scoped AI-Agent Session Keys + Multi-Oracle Median Price Guard** — Delegates time-bounded WebAuthn Passkey (`secp256r1`) or `Ed25519` session keys to autonomous AI agents, strictly capped by **sub-account ID**, **token/recipient allowlists**, **per-transaction & rolling 24-hour USD limits**, and a cross-contract **Multi-Oracle Median + Spread Circuit Breaker (`QuasarPriceGuard`)**.
 
 - **Live Interactive Web Dashboard:** https://mrabhigyan.github.io/quasar-vault/
+- **50-Second 1080p Live Walkthrough Video:** https://mrabhigyan.github.io/quasar-vault/demo.html ([Direct MP4](https://mrabhigyan.github.io/quasar-vault/quasar-vault-demo.mp4))
+- **DoraHacks BUIDL (`Stellar Hacks: Full Orbit`):** https://dorahacks.io/build/56169
 - **Build & Agent Instructions:** [`AGENTS.md`](./AGENTS.md)
 
 ---

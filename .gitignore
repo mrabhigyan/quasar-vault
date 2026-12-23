@@ -7,6 +7,7 @@ web/node_modules/
 web/dist/
 web/.vite/
 *.tsbuildinfo
+/quasar-vault-demo.mp4
 
 # Local secrets & environment files (never commit keys!)
 .env
