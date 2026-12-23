@@ -17,8 +17,16 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - name: Run Soroban Unit & Proptest Property Tests
         run: cargo test --workspace
-      - name: Compile Optimized WASM Contracts
-        run: cargo build --workspace --target wasm32v1-none --release
+      - name: Install Stellar CLI v30
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v30.0.1 -R stellar/stellar-cli -p "*x86_64-unknown-linux-gnu.tar.gz" -O stellar-cli.tar.gz
+          tar -xzf stellar-cli.tar.gz
+          sudo mv stellar /usr/local/bin/stellar
+          stellar --version
+      - name: Compile Optimized Soroban Protocol 30 WASM Contracts
+        run: stellar contract build
 
   web-dashboard:
     name: Protocol 30 TypeScript SDK & Vite Build
