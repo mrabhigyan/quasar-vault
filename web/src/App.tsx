@@ -197,13 +197,13 @@ export const App: React.FC = () => {
           </span>
           <a
             className="btn"
-            href="./demo.html"
+            href="https://youtu.be/ZqYwd7mqn_c"
             target="_blank"
             rel="noreferrer"
             style={{ padding: "6px 12px", fontSize: "0.78rem", textDecoration: "none" }}
           >
             <ExternalLink size={13} />
-            50s Walkthrough Video
+            Watch Founder Demo (01:36)
           </a>
           <button
             className="btn"

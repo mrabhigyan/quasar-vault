@@ -8,6 +8,10 @@ web/dist/
 web/.vite/
 *.tsbuildinfo
 /quasar-vault-demo.mp4
+/quasar-vault-voiced-demo.mp4
+/quasar-vault-thumbnail.png
+/quasar-vault-youtube-thumbnail.jpg
+/Quasar_rec*
 
 # Local secrets & environment files (never commit keys!)
 .env
